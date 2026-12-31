@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Arcade | Dreamforge Studio</title>
+<meta name="description" content="Play five free browser games from Dreamforge Studio, including Firefly Flight and Trail Tap.">
+<meta property="og:title" content="Studio Arcade | Dreamforge Studio">
+<meta property="og:description" content="Play five mini games on desktop or mobile.">
+<meta property="og:image" content="https://dreamforgestudio.games/assets/world.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="logo.css">
+<link rel="stylesheet" href="legacy.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="games.js"></script>
+<script defer src="navigation.js"></script><script defer src="cursor.js"></script>
+<script defer src="extras.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="index.html#top"><span class="logo-sm"></span>Dreamforge<span>Studio</span></a>
+<button id="menuToggle" aria-label="Open menu" aria-controls="primary" aria-expanded="false"><span></span><span></span></button>
+<nav id="primary" aria-label="Main navigation"><a href="index.html#tinyverse">Tinyverse</a><a href="index.html#gameplay">Gameplay</a><a href="index.html#gallery">Gallery</a><a href="index.html#updates">Updates</a><a href="index.html#studio">Studio</a><a href="arcade.html" aria-current="page">Arcade</a></nav>
+<a class="contactLink" href="index.html#contact">Contact <span>↗</span></a>
+
+</div><div id="progress" aria-hidden="true"></div></header>
+<main id="games" class="block">
+    <div class="wrap">
+      <div class="label">Play in your browser</div><h1>Studio <em>Arcade</em></h1>
+      <p class="lead">Choose a game and beat your best score this session.</p>
+      <div class="tabs" role="tablist" aria-label="Mini games">
+        <button class="tab on" role="tab" aria-selected="true" aria-controls="p-spark" data-p="p-spark" type="button" id="arc0"><svg aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2"><path fill="currentColor" stroke="none" d="M19 2Q21 17 35 19Q21 21 19 36Q17 21 3 19Q17 17 19 2M34 1L36 7 42 9 36 11 34 17 32 11 26 9 32 7Z"/></svg><span>Spark Catch<small>Reflexes</small></span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-2048" data-p="p-2048" type="button" id="arc1"><svg aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="14" height="14" rx="3"/><rect x="23" y="4" width="14" height="14" rx="3"/><rect x="4" y="23" width="14" height="14" rx="3"/><rect x="23" y="23" width="14" height="14" rx="3" fill="currentColor"/></svg><span>2048<small>Strategy</small></span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-mem" data-p="p-mem" type="button" id="arc2"><svg aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 32L4 9 22 4 23 9"/><rect x="15" y="12" width="22" height="26" rx="4"/><path d="M26 19L30 25 26 31 22 25Z" fill="currentColor"/></svg><span>Memory Match<small>Memory</small></span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-flight" data-p="p-flight" id="arc3"><svg aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 19Q-3 -6 5 20Q8 28 20 19Q37 -4 37 17Q37 27 20 19ZM16 13L12 6M25 13L29 6"/><ellipse cx="20" cy="28" rx="5" ry="8" fill="currentColor"/></svg><span>Firefly Flight<small>Survival</small></span></button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p-trail" data-p="p-trail" id="arc4"><svg aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 33H30Q42 23 29 20H12Q0 13 12 7H26"/><circle cx="8" cy="33" r="4" fill="currentColor"/><circle cx="31" cy="7" r="4"/></svg><span>Trail Tap<small>Speed</small></span></button></div>
+      <div class="game" id="p-spark" role="tabpanel" aria-labelledby="arc0">
+        <h3>Spark Catch</h3>
+        <p>Catch the sparks before they fade. You have 20 seconds.</p>
+        <div class="gstats"><span>Score <b id="gs">0</b></span><span>Time <b id="gt">20</b></span><span>Best <b id="gb">0</b></span></div>
+        <div class="arena" id="arena" role="group" aria-label="Spark catch game area">
+          <div id="clockBar"></div><div class="msg" id="gmsg"><p id="gtext">Catch as many as you can.</p><button class="btn" id="gstart" type="button">Start game</button></div>
+        </div>
+      </div>
+      <div class="game" id="p-2048" role="tabpanel" aria-labelledby="arc1" hidden>
+        <h3>2048</h3>
+        <p>Slide the tiles and merge matching numbers to reach 2048.</p>
+        <div class="gstats"><span>Score <b id="s48">0</b></span><span>Best <b id="b48">0</b></span><button class="btn sm" id="n48" type="button">New game</button></div>
+        <div class="b48" id="board48" tabindex="0" role="application" aria-label="2048 board. Use arrow keys to move tiles."></div>
+        <p class="note" id="t48"></p>
+      </div>
+      <div class="game" id="p-mem" role="tabpanel" aria-labelledby="arc2" hidden>
+        <h3>Memory Match</h3>
+        <p>Flip two cards at a time and find all the pairs in as few moves as you can.</p>
+        <div class="gstats"><span>Moves <b id="mv">0</b></span><span>Pairs <b id="pr">0/8</b></span><span>Best <b id="bm">-</b></span><button class="btn sm" id="nm" type="button">New game</button></div>
+        <div class="mgrid" id="mgrid"></div>
+        <p class="note" id="tm"></p>
+      </div>
+    
+      <div class="game" id="p-flight" role="tabpanel" aria-labelledby="arc3" hidden>
+        <h3>Firefly Flight</h3>
+        <p>Guide the firefly through the forest. Tap a lane or use ← → to dodge the thorns. Each row you pass earns a point.</p>
+        <div class="gstats"><span>Score <b id="fScore">0</b></span><span>Best <b id="fBest">0</b></span><button class="btn sm" id="fly">Start flight</button></div>
+        <div class="runway" tabindex="0" aria-label="Three flight lanes"><div class="bug">✦</div></div>
+        <p class="note" id="flightNote" role="status">Start in the middle lane.</p>
+      </div>
+      <div class="game" id="p-trail" role="tabpanel" aria-labelledby="arc4" hidden>
+        <h3>Trail Tap</h3>
+        <p>Tap the numbers from 1 to 16 in order. The clock starts on 1. A wrong tap costs one second.</p>
+        <div class="gstats"><span>Next <b id="nextTap">1</b></span><span>Time <b id="elapsed">0.0s</b></span><span>Best <b id="tapBest">–</b></span><button class="btn sm" id="shuffle">Shuffle</button></div>
+        <div class="mgrid" id="trailGrid"></div>
+        <p class="note" id="trailNote" role="status">Find 1 to begin.</p>
+      </div>
+      <a href="index.html#top" class="back">← Back to home</a>
+    </div>
+  </main>
+<footer>
+  <div class="wrap">
+    <div class="signature">
+      <a class="brand" href="index.html#top"><span class="logo-sm"></span>Dreamforge<span>Studio</span></a>
+      <p>We forge worlds.</p>
+      <div class="social"><a href="https://www.youtube.com/@Dreamforge.Studio1/featured" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 12Q1 5 4 5Q12 4 20 5Q23 5 23 12T20 19Q12 20 4 19Q1 19 1 12M10 8.5V15.5L16 12Z"/></svg>YouTube</a><a href="https://www.instagram.com/dreamforgestudio1/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.7" cy="6.6" r=".55"/></svg>Instagram</a></div>
+    </div>
+    <div class="footlinks">
+      <h3>Explore</h3>
+      <a href="index.html#tinyverse">Tinyverse</a>
+      <a href="index.html#gameplay">Gameplay</a>
+      <a href="index.html#gallery">Screenshots</a><a href="index.html#updates">Game updates</a><a href="index.html#faq">Player FAQ</a>
+      <a href="arcade.html">Studio Arcade</a>
+    </div>
+    <div class="footlinks">
+      <h3>Studio</h3>
+      <a href="index.html#about">About us</a>
+      <a href="index.html#contact">Contact us</a>
+      <a href="index.html#privacy">Privacy policy</a>
+    </div>
+    <div class="footplay">
+      <p>Play Tinyverse</p>
+      <a class="gold" href="https://play.google.com/store/apps/details?id=com.dreamforgestudio.tinyverse" target="_blank" rel="noopener"><svg width="19" height="21" viewBox="0 0 20 22" aria-hidden="true"><path d="M1 1L11 11 1 21ZM3 0L15 7 12 10ZM13 11L16 7.8 20 10Q21 11 20 12L16 14.2ZM3 22L15 15 12 12Z"/></svg>Get it on Google Play</a>
+    </div>
+    <div class="credits">
+      <p>© 2026 Dreamforge Studio. All rights reserved.</p>
+      <a href="#games">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+
+</body></html>
+
+

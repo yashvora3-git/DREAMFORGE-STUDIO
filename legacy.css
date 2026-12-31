@@ -1,0 +1,55 @@
+.game{margin-top:1.6rem;border:1px solid var(--line);padding:1.4rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.2rem}
+.tab{font:inherit;font-weight:400;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:.55rem 1.2rem;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tab:hover{border-color:var(--heat1)}
+.tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.sm{padding:.35rem 1rem;font-size:.95rem;margin-left:auto}
+.game .note{min-height:1.6em;margin:.8rem 0 0;color:var(--mute)}
+.b48{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,380px);aspect-ratio:1;padding:8px;border:1px solid var(--line);touch-action:none;user-select:none;outline-offset:3px}
+.cell{display:grid;place-items:center;border-radius:6px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:clamp(1.1rem,5.5vw,2rem);font-weight:500}
+.cell.born{animation:born .2s ease-out}
+@keyframes born{from{transform:scale(.5)}to{transform:none}}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(100%,380px)}
+.card{aspect-ratio:1;font:inherit;font-size:clamp(1.4rem,7vw,2.2rem);color:var(--mute);background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid var(--line);border-radius:10px;cursor:pointer;padding:0;transition:background .2s,border-color .2s}
+.card:hover{border-color:var(--heat1)}
+.card.on{animation:flip .3s ease-out;background:var(--paper);border-color:var(--ink);color:var(--ink)}
+.card.done{border-color:var(--heat1);background:color-mix(in srgb,var(--heat1) 18%,var(--paper))}
+@keyframes flip{from{transform:rotateY(90deg)}to{transform:none}}
+.game h3{margin:0;font-size:1.3rem;font-weight:400}
+.game p{margin:.2rem 0 0;color:var(--mute)}
+.gstats{display:flex;flex-wrap:wrap;gap:1.6rem;margin:1rem 0;font-size:1.05rem}
+.gstats b{font-weight:500;color:var(--heat1);font-variant-numeric:tabular-nums}
+.arena{position:relative;height:clamp(240px,42vh,340px);border:1px dashed var(--line);overflow:hidden;display:grid;place-items:center;touch-action:manipulation;user-select:none}
+.msg{text-align:center}
+.msg p{margin:0 0 1rem}
+.btn{font:inherit;font-weight:400;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:999px;padding:.7rem 1.5rem;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn:hover,.btn:focus-visible{background:var(--heat1);border-color:var(--heat1);color:#fff}
+.spark{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border:0;border-radius:50%;cursor:pointer;padding:0;background:radial-gradient(circle,#fff4c9 0,var(--heat2) 35%,var(--heat1) 70%,transparent 72%);animation:fadeout var(--life) linear forwards}
+@keyframes fadeout{from{transform:scale(1);opacity:1}to{transform:scale(.2);opacity:.2}}
+.spark.hit{animation:pop .25s ease-out forwards}
+@keyframes pop{to{transform:scale(1.8);opacity:0}}
+footer{border-top:1px solid var(--line);padding:2.6rem 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.4rem}
+.logo-sm{width:130px;aspect-ratio:1;background:var(--ink);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+footer p{margin:0;color:var(--mute);font-size:.95rem}
+footer a:hover{color:var(--heat1)}
+.page{padding-top:clamp(7rem,14vw,9rem)}
+.page h1{margin:0 0 1rem;font-size:clamp(2.2rem,6vw,4rem);font-weight:200;line-height:1.1}
+.prose{max-width:42em}
+.prose h3{margin:2.2rem 0 .5rem;font-size:1.25rem;font-weight:500}
+.prose p,.prose li{color:var(--mute);font-size:1.08rem;margin:.5rem 0}
+.prose ul{padding-left:1.2rem}
+.prose h4{margin:1.5rem 0 .3rem;font-size:1.05rem;font-weight:500}
+.prose a{color:var(--ink);border-bottom:1px solid var(--heat1)}
+.meta{color:var(--mute);margin:0 0 1.6rem}
+.back{display:inline-block;margin-top:2.6rem;border-bottom:1px solid var(--heat1)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;margin-top:2.4rem;align-items:start}
+.field{display:block;margin-bottom:1.1rem}
+.field span{display:block;margin-bottom:.35rem;color:var(--mute);font-size:.95rem}
+.field input,.field textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;transition:border-color .25s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--heat1)}
+.field textarea{min-height:9rem;resize:vertical}
+a.btn{display:inline-block;text-decoration:none}
+.note{margin:.8rem 0 0;color:var(--mute);font-size:.95rem}
+.flinks{display:flex;flex-wrap:wrap;gap:1.4rem}
+.flinks a:hover{color:var(--heat1)}
